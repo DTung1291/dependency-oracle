@@ -1,0 +1,21 @@
+{
+  "claim": "Event X happened.",
+  "policy": {
+    "name": "Two independent roots",
+    "min_independent_roots": 2,
+    "max_sources": 6
+  },
+  "sources": [
+    {
+      "url": "https://publisher-a.example/report",
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "label": "Publisher A direct report"
+    },
+    {
+      "url": "https://publisher-b.example/report",
+      "sha256": "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
+      "label": "Publisher B direct report"
+    }
+  ],
+  "note": "Illustrative shape only. Replace URLs and hashes with real public snapshots before use."
+}
