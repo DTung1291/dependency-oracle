@@ -1,0 +1,33 @@
+{
+  "policy_id": 1,
+  "claim": "For the observation period ending in 2023, 2023 has the highest annual global land-ocean temperature anomaly in both the NASA GISTEMP and NOAA Global Time Series datasets.",
+  "sources": [
+    {
+      "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
+      "sha256": "a7b1939db2e7e484c798e925e0f07f8184356c52ac0e7ce264adcd0f25e81253",
+      "label": "NASA GISTEMP global annual and monthly anomaly table"
+    },
+    {
+      "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/globe/land_ocean/12/12/1850-2023.csv",
+      "sha256": "25358a8b6ed1098c52121f3afd832deb38cc7014a01ecf2d5dbeb5ea56ee1f74",
+      "label": "NOAA global land-ocean annual anomaly series through 2023"
+    }
+  ],
+  "expected": {
+    "outcome": "CORROBORATED",
+    "supporting_roots": 2,
+    "safe_to_rely": true
+  },
+  "finalized_transaction": "https://explorer-studio.genlayer.com/tx/0x7e65d68ccb101344b12dcac154da57983ded96f508af9bdde1cba53c720025f9",
+  "actual": {
+    "basis_status": "OK",
+    "outcome": "CORROBORATED",
+    "supporting_roots": 2,
+    "contradicting_roots": 0,
+    "unresolved_groups": 0,
+    "safe_to_rely": true,
+    "validator_votes": "3 agree, 2 idle after quorum"
+  },
+  "captured_at": "2026-11-30T23:00:00+07:00",
+  "note": "The hashes bind the exact response bytes used by every validator. Recompute immediately before replay because the NASA latest-data table is updated over time."
+}
