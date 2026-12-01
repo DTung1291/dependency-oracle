@@ -1,0 +1,33 @@
+{
+  "policy_id": 1,
+  "claim": "The 2025 annual global land-ocean temperature anomaly was higher than the 2023 anomaly.",
+  "sources": [
+    {
+      "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
+      "sha256": "a7b1939db2e7e484c798e925e0f07f8184356c52ac0e7ce264adcd0f25e81253",
+      "label": "NASA GISTEMP annual anomaly table: 2025 is 1.19 and 2023 is 1.17"
+    },
+    {
+      "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/globe/land_ocean/12/12/1850-2025.csv",
+      "sha256": "13c1d7999938768cc309846bf1b09670f90b8f287532fec1fc10559e573c88d3",
+      "label": "NOAA annual anomaly series: 2025 is 1.12 and 2023 is 1.17"
+    }
+  ],
+  "expected": {
+    "outcome": "DISPUTED",
+    "supporting_roots": 1,
+    "contradicting_roots": 1,
+    "safe_to_rely": false
+  },
+  "finalized_transaction": "https://explorer-studio.genlayer.com/tx/0xc7de50377a9725e3992e2635a889ad5d498017b7feb55d3a8273e7249f2d9571",
+  "actual": {
+    "basis_status": "FETCH_FAILED",
+    "outcome": "INCONCLUSIVE",
+    "supporting_roots": 0,
+    "contradicting_roots": 0,
+    "unresolved_groups": 0,
+    "safe_to_rely": false,
+    "reason": "ValueError: source HTTP status 503"
+  },
+  "note": "The semantic fixture was designed to exercise DISPUTED, but the finalized live run correctly failed closed when an upstream source returned HTTP 503. The expected DISPUTED derivation remains covered by deterministic tests; it is not claimed as a live outcome."
+  }

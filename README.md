@@ -20,6 +20,21 @@ manual source count.
 
 > Seven copies of one origin are one root, not seven witnesses.
 
+## Live deployment
+
+The deployable contract and its consensus traces are public on GenLayer Studio:
+
+| Artifact | Link |
+| --- | --- |
+| Contract | [`0x62A8…ae41`](https://explorer-studio.genlayer.com/address/0x62A81A4c8b4c98DfF26db2003d3Bd4ED728fae41) |
+| Deployment | [`0x67bb…8415`](https://explorer-studio.genlayer.com/tx/0x67bb33b7736b0b59355e5af9ac06d37d5080696c74f975c78d388847d1bd8415) |
+| Independent roots | [`CORROBORATED`](https://explorer-studio.genlayer.com/tx/0x7e65d68ccb101344b12dcac154da57983ded96f508af9bdde1cba53c720025f9) |
+| Mirrored origin | [`INSUFFICIENT`](https://explorer-studio.genlayer.com/tx/0x8cb83f295ee2363a320a16406c18feafc4bb551461dbe032ad7e5408115a113f) |
+| Source unavailable | [`INCONCLUSIVE`](https://explorer-studio.genlayer.com/tx/0xc7de50377a9725e3992e2635a889ad5d498017b7feb55d3a8273e7249f2d9571) |
+
+See [deployment evidence](docs/DEPLOYMENT-EVIDENCE.md) for immutable source
+binding, exact outcomes and replay manifests.
+
 ## Why this needs semantic consensus
 
 Cryptographic hashes prove which bytes were evaluated, but cannot determine

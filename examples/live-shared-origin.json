@@ -1,0 +1,31 @@
+{
+  "policy_id": 1,
+  "claim": "For the observation period ending in 2023, NOAA reports 2023 as the highest annual global land-ocean temperature anomaly.",
+  "sources": [
+    {
+      "url": "https://fastly.jsdelivr.net/gh/DTung1291/dependency-oracle@aa10222b6348484d7760d14b777b070153788ff9/examples/evidence/noaa-2023-mirror.csv",
+      "sha256": "25358a8b6ed1098c52121f3afd832deb38cc7014a01ecf2d5dbeb5ea56ee1f74",
+      "label": "CDN delivery of the pinned NOAA snapshot"
+    },
+    {
+      "url": "https://raw.githack.com/DTung1291/dependency-oracle/aa10222b6348484d7760d14b777b070153788ff9/examples/evidence/noaa-2023-mirror.csv",
+      "sha256": "25358a8b6ed1098c52121f3afd832deb38cc7014a01ecf2d5dbeb5ea56ee1f74",
+      "label": "Second delivery URL for the same pinned NOAA snapshot"
+    }
+  ],
+  "expected": {
+    "outcome": "INSUFFICIENT",
+    "supporting_roots": 1,
+    "safe_to_rely": false
+  },
+  "finalized_transaction": "https://explorer-studio.genlayer.com/tx/0x8cb83f295ee2363a320a16406c18feafc4bb551461dbe032ad7e5408115a113f",
+  "actual": {
+    "basis_status": "OK",
+    "outcome": "INSUFFICIENT",
+    "supporting_roots": 1,
+    "contradicting_roots": 0,
+    "unresolved_groups": 0,
+    "safe_to_rely": false,
+    "root_status": "SHARED_ORIGIN"
+  }
+}
