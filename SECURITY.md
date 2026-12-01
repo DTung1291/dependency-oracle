@@ -8,10 +8,12 @@ that can rewrite policies or analyses.
 
 - Every source is HTTPS-only and bound to the SHA-256 of the exact response
   bytes independently fetched by the leader and validators.
+- Submitter labels are presentation metadata: they neither affect request
+  identity nor enter an LLM prompt.
 - Non-200 responses, oversized bodies, hash mismatches and malformed model
   output cannot produce `CORROBORATED`.
-- Validators audit the submitted bytes rather than only checking the leader's
-  output schema.
+- Validators independently derive decision metrics from the submitted bytes,
+  then audit the leader graph rather than only checking its output schema.
 - The accepted model graph cannot set counts, outcomes or `safe_to_rely`;
   contract code derives them deterministically.
 - Only `CORROBORATED` sets `safe_to_rely=true`.

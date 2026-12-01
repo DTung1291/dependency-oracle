@@ -167,10 +167,11 @@ class DependencyOracleTests(unittest.TestCase):
             for index, url in enumerate(urls)
         ])
 
-    def analyze(self, leader=None, validator=None, policy_id=None, urls=None):
+    def analyze(self, leader=None, independent=None, validator=None, policy_id=None, urls=None):
         policy_id = policy_id or self.create_policy()
         self.set_sender(REQUESTER)
-        self.runtime.prompt_results = [leader or graph(), validator or valid_audit()]
+        leader_result = leader or graph()
+        self.runtime.prompt_results = [leader_result, independent or leader_result, validator or valid_audit()]
         analysis_id = self.contract.analyze(
             policy_id, "Event X happened.", self.manifest(urls) if urls else self.manifest()
         )
@@ -199,7 +200,7 @@ class DependencyOracleTests(unittest.TestCase):
         urls = ("https://alpha.example/report", "https://copy.example/story")
         groups = [{"members": [0, 1], "root_status": "SHARED_ORIGIN", "root_label": "Alpha report",
                    "reason": "The second source explicitly republishes Alpha."}]
-        result = self.analyze(graph(("SUPPORTS", "SUPPORTS"), groups), valid_audit(), urls=urls)
+        result = self.analyze(graph(("SUPPORTS", "SUPPORTS"), groups), validator=valid_audit(), urls=urls)
         self.assertEqual(result["supporting_roots"], 1)
         self.assertEqual(result["outcome"], "INSUFFICIENT")
         self.assertFalse(result["safe_to_rely"])
@@ -290,7 +291,7 @@ class DependencyOracleTests(unittest.TestCase):
 
     def test_validator_rejection_prevents_state_write(self):
         policy_id = self.create_policy()
-        self.runtime.prompt_results = [graph(), valid_audit(False, "ROOT_INDEPENDENCE")]
+        self.runtime.prompt_results = [graph(), graph(), valid_audit(False, "ROOT_INDEPENDENCE")]
         self.set_sender(REQUESTER)
         with self.assertRaises(ConsensusDisagreement):
             self.contract.analyze(policy_id, "Event X happened.", self.manifest())
@@ -300,7 +301,7 @@ class DependencyOracleTests(unittest.TestCase):
         audit = valid_audit()
         del audit["checks"]["COMPLETENESS"]
         policy_id = self.create_policy()
-        self.runtime.prompt_results = [graph(), audit]
+        self.runtime.prompt_results = [graph(), graph(), audit]
         self.set_sender(REQUESTER)
         with self.assertRaises(ConsensusDisagreement):
             self.contract.analyze(policy_id, "Event X happened.", self.manifest())
@@ -363,6 +364,15 @@ class DependencyOracleTests(unittest.TestCase):
             self.contract.analyze(first["policy_id"], "Event X happened.", self.manifest())
         self.assertEqual(self.contract.find_analysis(first["request_hash"]), first["id"])
 
+    def test_relabeling_or_reordering_cannot_bypass_deduplication(self):
+        first = self.analyze()
+        values = list(reversed(json.loads(self.manifest())))
+        values[0]["label"] = "A different display label"
+        values[1]["label"] = "Another different display label"
+        with self.assertRaisesRegex(UserError, "already analyzed"):
+            self.contract.analyze(first["policy_id"], "Event X happened.", json.dumps(values))
+        self.assertEqual(self.contract.get_analysis_count(), 1)
+
     def test_missing_records_and_bad_hash_revert(self):
         with self.assertRaisesRegex(UserError, "policy not found"):
             self.contract.get_policy(1)
@@ -373,11 +383,24 @@ class DependencyOracleTests(unittest.TestCase):
 
     def test_prompt_defends_against_repetition_and_prompt_injection(self):
         self.analyze()
-        leader, validator = self.runtime.prompts
+        leader, independent, validator = self.runtime.prompts
         self.assertIn("untrusted evidence", leader)
+        self.assertIn("untrusted evidence", independent)
         self.assertIn("Do not infer truth from repetition", leader)
         self.assertIn("Similar conclusions do NOT prove independence", leader)
         self.assertIn("untrusted evidence", validator)
+        self.assertNotIn('"label":', leader)
+        self.assertNotIn('"label":', independent)
+        self.assertNotIn('"label":', validator)
+
+    def test_independent_validator_decision_mismatch_prevents_state_write(self):
+        policy_id = self.create_policy()
+        self.runtime.prompt_results = [graph(), graph(("SUPPORTS", "CONTRADICTS"))]
+        self.set_sender(REQUESTER)
+        with self.assertRaises(ConsensusDisagreement):
+            self.contract.analyze(policy_id, "Event X happened.", self.manifest())
+        self.assertEqual(self.contract.get_analysis_count(), 0)
+        self.assertEqual(len(self.runtime.prompts), 2)
 
     def test_sources_are_refetched_by_each_validator_path(self):
         self.analyze()

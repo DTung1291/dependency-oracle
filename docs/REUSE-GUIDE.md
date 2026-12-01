@@ -30,3 +30,20 @@ executing an irreversible action. The agent should treat `DISPUTED`,
 Consumers should read the stored `outcome`, threshold, counts, source
 commitments and `basis_status`. Never infer approval merely because an analysis
 record exists.
+
+## High-assurance integration profile
+
+The open primitive cannot discover evidence a submitter deliberately omitted or
+cryptographically prove who controls a publisher. A higher-assurance consumer
+should therefore add application-level admission rules:
+
+1. publish a reproducible source-selection rule before analysis;
+2. require an allowlist of authoritative publisher hosts or signed source
+   artifacts where signatures exist;
+3. preserve a challenge window for omitted or misattributed evidence;
+4. accept only `CORROBORATED` with the required independent-root threshold;
+5. treat publisher identity and validator runtime configuration as separate
+   attestations rather than inferring either from the oracle result.
+
+These controls reduce selection and identity risk without pretending that a
+general-purpose evidence contract can eliminate them.

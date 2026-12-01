@@ -42,6 +42,7 @@ Leader-only model or fetch failure is rejected before any write.
 5. One group contributes at most one supporting and one contradicting root.
 6. Only contract code derives counts, outcome and `safe_to_rely`.
 7. Only `CORROBORATED` can set `safe_to_rely=true`.
-8. A policy, claim and source bundle can be analyzed only once.
+8. A policy, claim and evidence bundle can be analyzed only once; changing
+   labels or source order does not create a new request identity.
 9. Analyses and policies are append-only.
 10. Non-success fetches and hash mismatches cannot produce a substantive result.

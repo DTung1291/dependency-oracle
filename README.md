@@ -70,7 +70,10 @@ claim + immutable policy + SHA-256-bound source snapshots
        validators independently fetch exact bytes
                          |
                          v
-        four-obligation semantic graph audit
+       independently derive decision metrics
+                         |
+                         v
+     compare metrics + four-obligation graph audit
                          |
               +----------+----------+
               |                     |
@@ -154,7 +157,8 @@ The suite covers independent corroboration, source laundering, contradicting
 roots, unresolved provenance, exact graph partitions, malformed leader output,
 validator rejection, URL constraints, hash mismatch, HTTP failure,
 leader/validator fetch races, mutable responses, exhaustive safe-outcome
-derivation, deduplication and prompt-injection boundaries.
+derivation, relabel/reorder-resistant deduplication, independent validator
+judgment and prompt-injection boundaries.
 
 ## Hard boundaries
 

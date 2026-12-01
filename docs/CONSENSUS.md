@@ -23,7 +23,14 @@ agreement alone is not independence.
 
 ## Validator obligations
 
-Every validator re-fetches and re-hashes the complete bundle, then audits:
+Every validator re-fetches and re-hashes the complete bundle. Before seeing the
+leader graph in an audit prompt, it independently derives its own normalized
+graph and requires exact agreement on the deterministic decision fields:
+outcome, supporting roots, contradicting roots, unresolved groups and
+`safe_to_rely`. Labels and explanatory prose may differ.
+
+Only after that comparative gate passes does the validator audit the leader
+graph against four obligations:
 
 - `SOURCE_STANCES`: each stance accurately describes how the source bears on
   the claim;
@@ -34,7 +41,7 @@ Every validator re-fetches and re-hashes the complete bundle, then audits:
   is not promoted to independence;
 - `COMPLETENESS`: no obvious copying, citation or upstream origin is omitted.
 
-All four checks must equal `SUPPORTED`. One unsupported or malformed check
+All four checks must equal `SUPPORTED`. A decision mismatch, unsupported check or malformed check
 rejects the transaction before state is written.
 
 ## Deterministic derivation

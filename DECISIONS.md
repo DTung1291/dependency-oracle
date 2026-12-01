@@ -35,3 +35,17 @@ thresholds.
 The artifact is deliberately a standalone Intelligent Contract primitive.
 Documentation demonstrates integration without turning the submission into a
 product or app.
+
+## D-007 — Independent decision gate before proposal audit
+
+Validators first derive a graph without the leader proposal in their prompt.
+The deterministic decision fields must match before a second prompt audits the
+leader's exact graph. This reduces correlated deference while allowing harmless
+differences in labels and prose.
+
+## D-008 — Evidence identity excludes presentation metadata
+
+Request identity sorts URL/hash commitments and excludes labels. Reordering or
+relabeling the same committed evidence cannot manufacture additional analyses.
+Labels are also omitted from LLM prompts, so presentation metadata cannot steer
+semantic judgment.

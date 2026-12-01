@@ -13,8 +13,9 @@
 | Uncertainty | Unresolved origin | Zero root weight |
 | Adversarial content | Prompt-injection wording in evidence | Evidence remains explicitly untrusted |
 | Validator audit | Any named obligation unsupported/missing | No state write |
+| Independent judgment | Validator derives different decision metrics | No state write |
 | Outcome derivation | Every two-root stance pair | Only two supporting roots are safe |
-| Replay | Same policy, claim and exact source bundle | Duplicate rejected and discoverable |
+| Replay | Same evidence relabeled or reordered | Duplicate rejected and discoverable |
 | URL input | HTTP, credentials, local/IP hosts, bad ports | Request rejected before nondeterminism |
 
 Run the complete suite and GenVM lint/schema verification with:

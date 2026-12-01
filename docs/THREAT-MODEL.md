@@ -16,7 +16,8 @@
 | Source changes between leader and validator reads | Each path verifies the same submitted byte hash; a mismatch rejects substantive output. |
 | Validator cannot reproduce a successful leader fetch | The validator rejects the substantive graph; no state is written. |
 | Model adds plausible but unrequested fields | Canonical normalization must exactly equal the leader payload; extra fields are rejected. |
-| Duplicate analysis creates misleading volume | Request hash deduplicates policy, claim and source bundle. |
+| Duplicate analysis creates misleading volume | Request identity sorts URL/hash commitments and excludes display labels, preventing replay by relabeling or reordering. |
+| Leader and validator share a graph blind spot | Each validator first derives an independent graph and must match every deterministic decision field before auditing the proposal. |
 | Localhost or credential-bearing URL | URL validation rejects HTTP, credentials, IP literals, local hosts, fragments and nonstandard ports. |
 
 ## Residual risks
