@@ -5,7 +5,23 @@ source file hash and Git commit bind the public repository to the deployed
 artifact. Live analysis cases are deliberately tracked separately so a source
 deployment is never presented as proof of semantic outcomes.
 
-## Required immutable evidence
+## Hardened deployment (current source)
+
+| Field | Value |
+| --- | --- |
+| Network | GenLayer Studio |
+| Contract address | [`0x2822D556B994261C557a45c6113161F1206aD7a4`](https://explorer-studio.genlayer.com/address/0x2822D556B994261C557a45c6113161F1206aD7a4) |
+| Deployment transaction | [`0xdf574742e65608773723e7c8eb8f1add03a6c9ce5fa4b9750859c5f3cf1caf74`](https://explorer-studio.genlayer.com/tx/0xdf574742e65608773723e7c8eb8f1add03a6c9ce5fa4b9750859c5f3cf1caf74) |
+| Deployed source commit | [`d4aead1213a3e4009d41e1a19da0d5534c18a92c`](https://github.com/DTung1291/dependency-oracle/tree/d4aead1213a3e4009d41e1a19da0d5534c18a92c) |
+| Contract source SHA-256 | `88dbe45f449fd43fca8bb37eed95035e9f17d54214ca134253306b3b46576416` |
+| Deployment status | `ACCEPTED` |
+
+This deployment adds independent validator graph generation, exact agreement
+on decision-critical metrics and label/order-resistant request identity. The
+finalized analysis traces below belong to the explicitly identified v1 source;
+they are retained as behavioral evidence and are not represented as v2 calls.
+
+## Reference v1 deployment and live traces
 
 | Field | Value |
 | --- | --- |
