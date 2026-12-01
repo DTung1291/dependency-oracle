@@ -24,12 +24,13 @@ manual source count.
 
 ## Live deployment
 
-The deployable contract and its consensus traces are public on GenLayer Studio:
+The hardened contract and its earlier consensus traces are public on GenLayer Studio:
 
 | Artifact | Link |
 | --- | --- |
-| Contract | [`0x62A8…ae41`](https://explorer-studio.genlayer.com/address/0x62A81A4c8b4c98DfF26db2003d3Bd4ED728fae41) |
-| Deployment | [`0x67bb…8415`](https://explorer-studio.genlayer.com/tx/0x67bb33b7736b0b59355e5af9ac06d37d5080696c74f975c78d388847d1bd8415) |
+| Hardened contract | [`0x2822…D7a4`](https://explorer-studio.genlayer.com/address/0x2822D556B994261C557a45c6113161F1206aD7a4) |
+| Hardened deployment | [`0xdf57…af74`](https://explorer-studio.genlayer.com/tx/0xdf574742e65608773723e7c8eb8f1add03a6c9ce5fa4b9750859c5f3cf1caf74) |
+| Reference v1 contract | [`0x62A8…ae41`](https://explorer-studio.genlayer.com/address/0x62A81A4c8b4c98DfF26db2003d3Bd4ED728fae41) |
 | Independent roots | [`CORROBORATED`](https://explorer-studio.genlayer.com/tx/0x7e65d68ccb101344b12dcac154da57983ded96f508af9bdde1cba53c720025f9) |
 | Mirrored origin | [`INSUFFICIENT`](https://explorer-studio.genlayer.com/tx/0x8cb83f295ee2363a320a16406c18feafc4bb551461dbe032ad7e5408115a113f) |
 | Source unavailable | [`INCONCLUSIVE`](https://explorer-studio.genlayer.com/tx/0xc7de50377a9725e3992e2635a889ad5d498017b7feb55d3a8273e7249f2d9571) |
