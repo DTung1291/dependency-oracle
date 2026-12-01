@@ -2,6 +2,8 @@
 
 **Provenance-adjusted corroboration for claims backed by public sources.**
 
+[![contract-ci](https://github.com/DTung1291/dependency-oracle/actions/workflows/ci.yml/badge.svg)](https://github.com/DTung1291/dependency-oracle/actions/workflows/ci.yml)
+
 Repetition is not corroboration. Five articles can appear to confirm a claim
 while all five copy one press release, repeat one wire story, or cite each
 other in a circle. Conventional source-counting oracles turn that amplification
@@ -133,8 +135,10 @@ tests/test_dependency_oracle.py      deterministic and consensus-boundary tests
 docs/CONSENSUS.md                    leader and validator protocol
 docs/STATE-MODEL.md                  records, transitions and invariants
 docs/THREAT-MODEL.md                 adversaries and residual trust
+docs/TEST-MATRIX.md                  security and invariant coverage
 docs/REUSE-GUIDE.md                  downstream integration patterns
 docs/DEPLOYMENT-EVIDENCE.md          live proof template
+SECURITY.md                          authority boundary and reporting
 DECISIONS.md                         engineering rationale
 ```
 
@@ -149,7 +153,8 @@ python3 -m venv .venv
 The suite covers independent corroboration, source laundering, contradicting
 roots, unresolved provenance, exact graph partitions, malformed leader output,
 validator rejection, URL constraints, hash mismatch, HTTP failure,
-deduplication and prompt-injection boundaries.
+leader/validator fetch races, mutable responses, exhaustive safe-outcome
+derivation, deduplication and prompt-injection boundaries.
 
 ## Hard boundaries
 

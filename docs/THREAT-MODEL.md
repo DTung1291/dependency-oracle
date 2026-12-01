@@ -13,6 +13,9 @@
 | Leader omits a copied relationship | Validator `COMPLETENESS` and `DEPENDENCY_PARTITION` obligations must both pass. |
 | Malformed or partial graph | Strict normalization requires one stance and one group membership for every index. |
 | Leader falsely claims a fetch/model failure | A validator that successfully fetches the bundle rejects the fallback and forces rotation. |
+| Source changes between leader and validator reads | Each path verifies the same submitted byte hash; a mismatch rejects substantive output. |
+| Validator cannot reproduce a successful leader fetch | The validator rejects the substantive graph; no state is written. |
+| Model adds plausible but unrequested fields | Canonical normalization must exactly equal the leader payload; extra fields are rejected. |
 | Duplicate analysis creates misleading volume | Request hash deduplicates policy, claim and source bundle. |
 | Localhost or credential-bearing URL | URL validation rejects HTTP, credentials, IP literals, local hosts, fragments and nonstandard ports. |
 
@@ -26,3 +29,9 @@
   on one model but does not prove objective truth.
 - A downstream consumer must choose an appropriate policy threshold and decide
   what consequence, if any, follows from an outcome.
+- Validator operators control their LLM and web-module configuration. A custom
+  deployment must retain GenVM's default SSRF protection for submitter-selected
+  URLs.
+- There is no privileged oracle wallet or admin override. The policy owner is
+  attribution only; remaining authority belongs to GenLayer consensus and to
+  downstream consumers deciding how to use a result.

@@ -39,6 +39,7 @@ class Runtime:
             "https://copy.example/story": b"This report republishes Alpha's report about event X.",
         }
         self.statuses = {}
+        self.body_sequences = {}
         self.prompt_results = []
         self.prompts = []
         self.web_requests = []
@@ -46,7 +47,11 @@ class Runtime:
     def web_request(self, url, method="GET"):
         self.web_requests.append((url, method))
         status = self.statuses.get(url, 200)
-        return types.SimpleNamespace(status_code=status, body=self.bodies.get(url, b""))
+        if isinstance(status, list):
+            status = status.pop(0)
+        sequence = self.body_sequences.get(url)
+        body = sequence.pop(0) if sequence else self.bodies.get(url, b"")
+        return types.SimpleNamespace(status_code=status, body=body)
 
     def exec_prompt(self, prompt, response_format=None):
         self.prompts.append(prompt)
@@ -247,6 +252,34 @@ class DependencyOracleTests(unittest.TestCase):
         self.assertEqual(result["outcome"], "INCONCLUSIVE")
         self.assertIn("SHA-256 mismatch", result["summary"])
 
+    def test_leader_only_fetch_failure_is_rejected_when_validator_recovers(self):
+        policy_id = self.create_policy()
+        self.runtime.statuses["https://alpha.example/report"] = [503, 200]
+        self.set_sender(REQUESTER)
+        with self.assertRaises(ConsensusDisagreement):
+            self.contract.analyze(policy_id, "Event X happened.", self.manifest())
+        self.assertEqual(self.contract.get_analysis_count(), 0)
+        self.assertEqual(self.runtime.prompts, [])
+
+    def test_validator_fetch_failure_rejects_substantive_leader_graph(self):
+        policy_id = self.create_policy()
+        self.runtime.statuses["https://alpha.example/report"] = [200, 503]
+        self.runtime.prompt_results = [graph()]
+        self.set_sender(REQUESTER)
+        with self.assertRaises(ConsensusDisagreement):
+            self.contract.analyze(policy_id, "Event X happened.", self.manifest())
+        self.assertEqual(self.contract.get_analysis_count(), 0)
+
+    def test_content_change_between_leader_and_validator_is_rejected(self):
+        policy_id = self.create_policy()
+        original = self.runtime.bodies["https://alpha.example/report"]
+        self.runtime.body_sequences["https://alpha.example/report"] = [original, b"changed after leader fetch"]
+        self.runtime.prompt_results = [graph()]
+        self.set_sender(REQUESTER)
+        with self.assertRaises(ConsensusDisagreement):
+            self.contract.analyze(policy_id, "Event X happened.", self.manifest())
+        self.assertEqual(self.contract.get_analysis_count(), 0)
+
     def test_malformed_leader_output_is_rejected_when_validator_can_fetch(self):
         policy_id = self.create_policy()
         self.runtime.prompt_results = [{"unexpected": True}]
@@ -271,6 +304,16 @@ class DependencyOracleTests(unittest.TestCase):
         self.set_sender(REQUESTER)
         with self.assertRaises(ConsensusDisagreement):
             self.contract.analyze(policy_id, "Event X happened.", self.manifest())
+
+    def test_extra_leader_fields_are_rejected_before_state_write(self):
+        candidate = graph()
+        candidate["confidence"] = 100
+        policy_id = self.create_policy()
+        self.runtime.prompt_results = [candidate]
+        self.set_sender(REQUESTER)
+        with self.assertRaises(ConsensusDisagreement):
+            self.contract.analyze(policy_id, "Event X happened.", self.manifest())
+        self.assertEqual(self.contract.get_analysis_count(), 0)
 
     def test_overlapping_groups_fail_closed(self):
         groups = [
@@ -340,6 +383,17 @@ class DependencyOracleTests(unittest.TestCase):
         self.analyze()
         self.assertEqual(len(self.runtime.web_requests), 4)
         self.assertTrue(all(method == "GET" for _, method in self.runtime.web_requests))
+
+    def test_safe_to_rely_is_exhaustively_fail_closed_for_two_roots(self):
+        stances = ("SUPPORTS", "CONTRADICTS", "MENTIONS_ONLY", "UNRELATED")
+        for left in stances:
+            for right in stances:
+                with self.subTest(left=left, right=right):
+                    report = graph((left, right))
+                    metrics = self.module._derive_metrics(report, 2)
+                    expected_safe = left == right == "SUPPORTS"
+                    self.assertEqual(metrics["safe_to_rely"], expected_safe)
+                    self.assertEqual(metrics["outcome"] == "CORROBORATED", expected_safe)
 
 
 if __name__ == "__main__":
